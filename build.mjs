@@ -71,7 +71,7 @@ function page(log) {
 ${posts.map((p, i) => post(p, i, log.tape)).join('\n')}
   </div>
 </div>
-<footer>made with &#9825; and a lot of oops &#183; &#169; ${new Date().getFullYear()} FumbledCorner</footer>
+<footer>made with &#9825; and a lot of oops &#183; a little corner of the <a href="https://moonbits.dev/">moonbits.dev</a> studio &#183; &#169; ${new Date().getFullYear()} FumbledCorner</footer>
 <script src="../diary.js"></script>
 </body>
 </html>

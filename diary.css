@@ -235,3 +235,4 @@ footer { text-align: center; padding: 6px 16px 36px; font-family: var(--hand); c
   .proj { grid-template-columns: 1fr; gap: 18px; }
   .proj .polaroid { width: 200px; }
 }
+footer a { color: var(--pink); }
