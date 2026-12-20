@@ -57,7 +57,7 @@ function page(log) {
 <div class="book" data-per-page="1">
   <div class="leaves page">
     <div class="leaf intro">
-    <a class="back" href="../">&#8592; back to the diary</a>
+    <a class="back-link" href="../">&#8592; back to the diary</a>
     <header class="proj">
       <figure class="polaroid" style="margin:0">${tapes(log.tape)}<img src="../${escapeHtml(log.cover)}" alt="${escapeHtml(log.title)}"><figcaption>${escapeHtml(log.title)}</figcaption></figure>
       <div>
