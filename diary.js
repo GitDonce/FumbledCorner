@@ -86,6 +86,18 @@
       next.hidden = s >= spreads - 1;
     }
 
+    function settle() {
+      var tallest = 0;
+      left.style.height = right.style.height = '';
+      for (var s = 0; s < spreads; s++) {
+        fill(left, s * 2, false);
+        fill(right, s * 2 + 1, false);
+        tallest = Math.max(tallest, left.offsetHeight, right.offsetHeight);
+      }
+      left.style.height = right.style.height = tallest + 'px';
+      show(spread);
+    }
+
     function turn(dir) {
       var to = spread + dir;
       if (busy || to < 0 || to >= spreads) return;
@@ -135,7 +147,8 @@
       var target = location.hash && document.getElementById(location.hash.slice(1));
       var start = 0;
       if (target) pages.forEach(function (pg, idx) { if (pg.indexOf(target) >= 0) start = Math.floor(idx / 2); });
-      show(start);
+      spread = start;
+      settle();
     }
 
     function unbuild() {
@@ -152,6 +165,11 @@
       if (e.key === 'ArrowLeft') turn(-1);
     });
     wide.addEventListener('change', function () { wide.matches ? build() : unbuild(); });
+    var resizing;
+    addEventListener('resize', function () {
+      clearTimeout(resizing);
+      resizing = setTimeout(function () { if (left && !busy) settle(); }, 150);
+    });
     if (wide.matches) build();
   }
 })();
