@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FumbledCorner</title>
+<meta name="description" content="FumbledCorner is a tiny indie studio. WhiteArc, a meal prep and gym tracker, is out now. Chronos Arena, a Roblox arena roguelike, is coming in 2027.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #09080d;
+  --panel: #13111a;
+  --fg: #f5f3fa;
+  --muted: #a49cb8;
+  --border: #272233;
+  --gold: #f0b44a;
+  --violet: #ab7dff;
+  --display: Bahnschrift, "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif;
+  --mono: Consolas, ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--fg);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(50% 35% at 15% 0%, rgba(240, 180, 74, 0.10), transparent 100%) no-repeat,
+    radial-gradient(50% 35% at 85% 0%, rgba(171, 125, 255, 0.12), transparent 100%) no-repeat,
+    var(--bg);
+}
+main { max-width: 1000px; margin: 0 auto; padding: 0 16px 3rem; }
+header { padding: 4.5rem 0 2.5rem; }
+.mark { display: inline-block; width: 44px; height: 44px; margin-bottom: 1.2rem; }
+h1, h2 { font-family: var(--display); font-stretch: condensed; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; line-height: 0.9; margin: 0; }
+h1 { font-size: clamp(3rem, 10vw, 6.5rem); }
+h1 span { color: var(--muted); }
+.tag { margin: 1.1rem 0 0; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.85rem; color: var(--muted); }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.game { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+.art { aspect-ratio: 1 / 1; display: grid; place-items: center; background: #0d0b12; }
+.art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art.icon img { width: 46%; height: auto; border-radius: 22%; box-shadow: 0 0 80px rgba(171, 125, 255, 0.45); }
+.body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
+.status { align-self: flex-start; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 6px; border: 1px solid; }
+.live { color: #7de2a4; border-color: rgba(125, 226, 164, 0.4); }
+.soon { color: var(--gold); border-color: rgba(240, 180, 74, 0.45); }
+h2 { font-size: 2.1rem; }
+.body p { margin: 0; color: var(--muted); }
+.links { margin-top: auto; padding-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.btn { font-family: var(--display); font-stretch: condensed; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; padding: 0.6rem 1rem 0.5rem; border-radius: 10px; }
+.btn.main { background: var(--violet); color: var(--bg); }
+.btn.alt { color: var(--fg); border: 1px solid var(--border); }
+.btn.wait { color: var(--muted); border: 1px dashed var(--border); }
+footer { max-width: 1000px; margin: 0 auto; padding: 1.5rem 16px 2.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+footer a { color: var(--fg); }
+@media (max-width: 720px) {
+  header { padding: 3rem 0 2rem; }
+  .games { grid-template-columns: 1fr; }
+  .art.icon { aspect-ratio: 16 / 10; }
+  .art.icon img { width: 34%; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img class="mark" src="favicon.svg" alt="">
+  <h1>Fumbled<span>Corner</span></h1>
+  <p class="tag">Tiny indie studio. Apps and games.</p>
+</header>
+
+<section class="games">
+  <article class="game">
+    <div class="art icon"><img src="img/whitearc.png" alt="WhiteArc app icon"></div>
+    <div class="body">
+      <span class="status live">Out now</span>
+      <h2>WhiteArc</h2>
+      <p>Meal prep and gym tracker for lifters. Plan meals, hit kcal and protein, track working weights. No ads, no account.</p>
+      <div class="links">
+        <a class="btn main" href="https://play.google.com/store/apps/details?id=com.whitearc.app">Google Play</a>
+        <a class="btn alt" href="https://whitearc.app">whitearc.app</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="game">
+    <div class="art"><img src="img/chronos-arena.webp" alt="Chronos Arena logo" loading="lazy"></div>
+    <div class="body">
+      <span class="status soon">Coming 2027 · Roblox</span>
+      <h2>Chronos Arena</h2>
+      <p>Grab powerups, survive the waves, beat the clock. An arena roguelike where every second counts.</p>
+      <div class="links">
+        <span class="btn wait">In the works</span>
+      </div>
+    </div>
+  </article>
+</section>
+</main>
+<footer>
+  <span>© 2026 FumbledCorner</span>
+  <span>Contact: <a href="mailto:fumbledcorner@proton.me">fumbledcorner@proton.me</a></span>
+</footer>
+</body>
+</html>
