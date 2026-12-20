@@ -4,8 +4,13 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 const UNDERLINES = ['M2 6 Q 30 1, 60 6 T 118 4', 'M2 5 Q 40 9, 70 4 T 118 6', 'M2 4 Q 25 8, 55 5 T 118 6']
 const INK = ['#a98bff', '#ff6fae', '#6fd8b8']
 
+const SITE = 'https://fumbledcorner.com'
+const ORG = { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'FumbledCorner', url: `${SITE}/` }
+
 const escapeHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 const inline = (s) => escapeHtml(s).replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\*(.+?)\*/g, '<em>$1</em>')
+const plain = (s) => String(s).replace(/==(.+?)==/g, '$1').replace(/\*(.+?)\*/g, '$1')
+const jsonLd = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`
 const prettyDate = (iso) => {
   const [y, m, d] = iso.split('-').map(Number)
   return `${MONTHS[m - 1]} ${d}, ${y}`
@@ -38,17 +43,54 @@ function post(p, i, tape) {
       </article>`
 }
 
+function structuredData(log, posts, url) {
+  const game = { '@type': 'VideoGame', name: log.title, description: log.game.description, genre: log.game.genre, gamePlatform: log.game.platform, creativeWorkStatus: log.game.status, image: `${SITE}/${log.cover}`, publisher: ORG }
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${url}#blog`,
+    name: `${log.title} dev diary`,
+    url,
+    description: log.description,
+    publisher: ORG,
+    about: game,
+    blogPost: posts.map((p) => ({
+      '@type': 'BlogPosting',
+      headline: plain(p.title),
+      url: `${url}#${p.date}`,
+      datePublished: p.date,
+      author: ORG,
+      image: `${SITE}/${p.media?.find((m) => m.img)?.img ?? log.cover}`,
+    })),
+  }
+}
+
 function page(log) {
   const posts = [...log.posts].sort((a, b) => b.date.localeCompare(a.date))
+  const url = `${SITE}/${log.slug}/`
+  const title = `${log.title} dev diary`
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(log.title)} dev diary · FumbledCorner</title>
+<title>${escapeHtml(title)} · FumbledCorner</title>
 <meta name="description" content="${escapeHtml(log.description)}">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="${url}">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../diary.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FumbledCorner">
+<meta property="og:url" content="${url}">
+<meta property="og:title" content="${escapeHtml(title)}">
+<meta property="og:description" content="${escapeHtml(log.description)}">
+<meta property="og:image" content="${SITE}/${escapeHtml(log.og)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${escapeHtml(log.ogAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+${jsonLd(structuredData(log, posts, url))}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -59,7 +101,7 @@ function page(log) {
     <div class="leaf intro">
     <a class="back-link" href="../">&#8592; back to the diary</a>
     <header class="proj">
-      <figure class="polaroid" style="margin:0">${tapes(log.tape)}<img src="../${escapeHtml(log.cover)}" alt="${escapeHtml(log.title)}"><figcaption>${escapeHtml(log.title)}</figcaption></figure>
+      <figure class="polaroid" style="margin:0">${tapes(log.tape)}<img src="../${escapeHtml(log.cover)}" alt="${escapeHtml(log.coverAlt)}"><figcaption>${escapeHtml(log.title)}</figcaption></figure>
       <div>
         <span class="pill soon">${escapeHtml(log.pill)}</span>
         <h1>${escapeHtml(log.title)}</h1>
@@ -78,9 +120,13 @@ ${posts.map((p, i) => post(p, i, log.tape)).join('\n')}
 `
 }
 
+const sitemap = [`  <url><loc>${SITE}/</loc></url>`]
 for (const file of readdirSync('devlog').filter((f) => f.endsWith('.json'))) {
   const log = JSON.parse(readFileSync(`devlog/${file}`, 'utf8'))
   mkdirSync(log.slug, { recursive: true })
   writeFileSync(`${log.slug}/index.html`, page(log))
+  const newest = log.posts.map((p) => p.date).sort().at(-1)
+  sitemap.push(`  <url><loc>${SITE}/${log.slug}/</loc>${newest ? `<lastmod>${newest}</lastmod>` : ''}</url>`)
   console.log(`${log.slug}/index.html: ${log.posts.length} post(s)`)
 }
+writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`)

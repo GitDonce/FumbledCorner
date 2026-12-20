@@ -3,8 +3,17 @@
   "title": "Chronos Arena",
   "pill": "coming 2027 · Roblox",
   "cover": "img/chronos-arena.webp",
+  "coverAlt": "Chronos Arena Roguelike logo: a hooded hero in front of a giant glowing clock",
+  "og": "img/og-chronos.jpg",
+  "ogAlt": "Chronos Arena dev diary: game logo polaroid on a notebook page, coming 2027 on Roblox",
   "tape": "sun",
-  "description": "Dev diary for Chronos Arena, an arena roguelike on Roblox by FumbledCorner. Teasers, clips and progress notes.",
+  "description": "Dev diary for Chronos Arena, an arena roguelike on Roblox by FumbledCorner, aiming for 2027. Teasers, clips and progress notes.",
+  "game": {
+    "description": "Arena roguelike: survive the waves and grab powerups, everything themed around time. Not released yet.",
+    "genre": "Arena roguelike",
+    "platform": "Roblox",
+    "status": "In development, aiming for 2027"
+  },
   "blurb": "my game's dev diary. peeks, clips and ==a lot of tripping==.",
   "posts": [
     {
@@ -20,7 +29,8 @@
         {
           "img": "img/chronos-arena.webp",
           "caption": "the logo! I really like it",
-          "square": true
+          "square": true,
+          "alt": "Chronos Arena Roguelike logo: a hooded hero in front of a giant glowing clock"
         }
       ]
     }
