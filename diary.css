@@ -69,8 +69,11 @@ mark { background: linear-gradient(100deg, transparent 2%, rgba(255, 226, 122, 0
 .scribble svg { position: absolute; left: -4px; right: -4px; top: 50%; width: calc(100% + 8px); height: 18px; transform: translateY(-50%); overflow: visible; }
 
 .sticky { position: relative; display: inline-block; margin-top: 38px; padding: 22px 22px 18px; width: 300px; background: var(--grain), var(--sun); transform: rotate(-3.5deg); box-shadow: 0 10px 14px -8px rgba(80, 40, 20, 0.35); font-family: var(--hand); line-height: 1.45; }
-.sticky::before { content: ""; position: absolute; top: -12px; left: 70px; width: 90px; height: 26px; background: repeating-linear-gradient(45deg, rgba(255, 176, 212, 0.85) 0 7px, rgba(255, 205, 228, 0.85) 7px 14px); transform: rotate(4deg); }
-.sticky a { color: var(--ink); font-weight: 700; word-break: break-all; }
+.sticky .pencil { color: var(--pencil); }
+.copy { font: inherit; font-weight: 700; color: var(--ink); background: none; border: 0; padding: 0; cursor: copy; text-decoration: underline wavy var(--pink); text-underline-offset: 4px; word-break: break-all; text-align: left; }
+.copy:hover { color: var(--pink); }
+.copied { color: var(--pink); font-weight: 700; margin-left: 6px; }
+.mail-app { color: var(--pencil); font-size: 0.85rem; }
 
 .when { font-family: var(--hand); color: var(--pencil); font-size: 1.05rem; justify-self: start; position: relative; }
 .when svg { position: absolute; left: 0; bottom: -6px; width: 100%; height: 10px; overflow: visible; }
@@ -87,6 +90,7 @@ mark { background: linear-gradient(100deg, transparent 2%, rgba(255, 226, 122, 0
 .tape { position: absolute; top: -10px; width: 74px; height: 24px; z-index: 2; opacity: 0.78; background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.2)), var(--tape); box-shadow: 0 1px 2px rgba(60, 30, 50, 0.25); clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 24% 8%, 30% 0, 70% 0, 76% 10%, 82% 0, 88% 9%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 76% 92%, 70% 100%, 30% 100%, 24% 90%, 18% 100%, 12% 92%, 6% 100%, 0 90%); }
 .tape.l { left: -22px; transform: rotate(-38deg); top: 4px; }
 .tape.r { right: -22px; transform: rotate(38deg); top: 4px; }
+.tape.top { left: 50%; top: -13px; width: 96px; transform: translateX(-50%) rotate(3deg); }
 .pink { --tape: repeating-linear-gradient(45deg, #ff9cc8 0 7px, #ffc4de 7px 14px); }
 .mint { --tape: radial-gradient(circle, rgba(255, 255, 255, 0.9) 2px, transparent 2.6px) 0 0 / 10px 10px, #8fe3c8; }
 .lav { --tape: repeating-linear-gradient(90deg, #c9b6ff 0 6px, #ddd0ff 6px 12px); }

@@ -36,6 +36,21 @@
     s.addEventListener('pointerup', function () { s.style.transform = 'translate(' + ox + 'px,' + oy + 'px) ' + base; });
   });
 
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var note = btn.parentNode.querySelector('.copied');
+    btn.addEventListener('click', function () {
+      var text = btn.dataset.copy;
+      var done = function () {
+        if (!note) return;
+        note.textContent = 'copied!! \u2661';
+        clearTimeout(btn.hideNote);
+        btn.hideNote = setTimeout(function () { note.textContent = ''; }, 1800);
+      };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { location.href = 'mailto:' + text; });
+      else location.href = 'mailto:' + text;
+    });
+  });
+
   var book = document.querySelector('.book[data-per-page]');
   if (book) notebook(book);
 
