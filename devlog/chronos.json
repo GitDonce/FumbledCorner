@@ -1,0 +1,29 @@
+{
+  "slug": "chronos",
+  "title": "Chronos Arena",
+  "pill": "coming 2027 · Roblox",
+  "cover": "img/chronos-arena.webp",
+  "tape": "sun",
+  "description": "Dev diary for Chronos Arena, an arena roguelike on Roblox by FumbledCorner. Teasers, clips and progress notes.",
+  "blurb": "my game's dev diary. peeks, clips and ==a lot of tripping==.",
+  "posts": [
+    {
+      "date": "2026-12-20",
+      "title": "dear diary, I'm making a game!!",
+      "body": [
+        "okay so. besides the gym app, I've been secretly building a Roblox game. it's called ==Chronos Arena==.",
+        "you get thrown into an arena, the waves keep coming, and you grab powerups to stay alive as long as you can. everything is themed around time (*chronos* is Greek for time, I looked it up).",
+        "it's not out yet. aiming for 2027, but I trip a lot, so no promises >_<",
+        "I'll stick little peeks in here while I build it. next time: an actual clip of the game!"
+      ],
+      "media": [
+        {
+          "img": "img/chronos-arena.webp",
+          "caption": "the logo! I really like it",
+          "square": true
+        }
+      ]
+    }
+  ],
+  "intro": "newest page first. flip back for the older ones!"
+}
