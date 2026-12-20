@@ -42,9 +42,9 @@
       var text = btn.dataset.copy;
       var done = function () {
         if (!note) return;
-        note.textContent = 'copied!! \u2661';
+        note.textContent = btn.dataset.copied || 'copied!! \u2661';
         clearTimeout(btn.hideNote);
-        btn.hideNote = setTimeout(function () { note.textContent = ''; }, 1800);
+        btn.hideNote = setTimeout(function () { note.textContent = ''; }, 2600);
       };
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { location.href = 'mailto:' + text; });
       else location.href = 'mailto:' + text;

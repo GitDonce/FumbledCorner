@@ -1,4 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+
+const version = (file) => createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8)
+const ASSETS = { 'diary.css': version('diary.css'), 'diary.js': version('diary.js') }
+const stamp = (html) => html.replace(/(diary\.(?:css|js))(\?v=[0-9a-f]+)?"/g, (_, file) => `${file}?v=${ASSETS[file]}"`)
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const UNDERLINES = ['M2 6 Q 30 1, 60 6 T 118 4', 'M2 5 Q 40 9, 70 4 T 118 6', 'M2 4 Q 25 8, 55 5 T 118 6']
@@ -124,9 +129,12 @@ const sitemap = [`  <url><loc>${SITE}/</loc></url>`]
 for (const file of readdirSync('devlog').filter((f) => f.endsWith('.json'))) {
   const log = JSON.parse(readFileSync(`devlog/${file}`, 'utf8'))
   mkdirSync(log.slug, { recursive: true })
-  writeFileSync(`${log.slug}/index.html`, page(log))
+  writeFileSync(`${log.slug}/index.html`, stamp(page(log)))
   const newest = log.posts.map((p) => p.date).sort().at(-1)
   sitemap.push(`  <url><loc>${SITE}/${log.slug}/</loc>${newest ? `<lastmod>${newest}</lastmod>` : ''}</url>`)
   console.log(`${log.slug}/index.html: ${log.posts.length} post(s)`)
 }
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`)
+
+writeFileSync('index.html', stamp(readFileSync('index.html', 'utf8')))
+console.log('index.html: asset versions', ASSETS)
