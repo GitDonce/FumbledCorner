@@ -51,6 +51,33 @@
     });
   });
 
+  document.querySelectorAll('[data-open]').forEach(function (btn) {
+    var dlg = document.getElementById(btn.dataset.open);
+    btn.addEventListener('click', function () { dlg.showModal(); });
+    dlg.querySelectorAll('[data-close]').forEach(function (x) { x.addEventListener('click', function () { dlg.close(); }); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  });
+
+  document.querySelectorAll('.letter-form').forEach(function (form) {
+    var status = form.querySelector('.letter-status');
+    var send = form.querySelector('[type=submit]');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      send.disabled = true;
+      status.textContent = 'folding it up...';
+      fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.success) throw new Error(res.message);
+          form.reset();
+          status.textContent = 'sent!! thank you \u2661';
+          setTimeout(function () { form.closest('dialog').close(); status.textContent = ''; }, 2200);
+        })
+        .catch(function () { status.textContent = 'oops, it fell over. copy my email instead?'; })
+        .then(function () { send.disabled = false; });
+    });
+  });
+
   var book = document.querySelector('.book[data-per-page]');
   if (book) notebook(book);
 

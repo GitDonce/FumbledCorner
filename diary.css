@@ -73,7 +73,21 @@ mark { background: linear-gradient(100deg, transparent 2%, rgba(255, 226, 122, 0
 .copy { font: inherit; font-weight: 700; color: var(--ink); background: none; border: 0; padding: 0; cursor: copy; text-decoration: underline wavy var(--pink); text-underline-offset: 4px; word-break: break-all; text-align: left; }
 .copy:hover { color: var(--pink); }
 .copied { color: var(--pink); font-weight: 700; margin-left: 6px; }
-.mail-app { color: var(--pencil); font-size: 0.85rem; }
+.note-open { margin: 10px 0 8px; font-family: var(--round); font-size: 0.95rem; }
+.letter { width: min(560px, calc(100vw - 32px)); padding: 0; border: 0; background: transparent; overflow: visible; color: var(--ink); }
+.letter::backdrop { background: rgba(59, 34, 68, 0.35); backdrop-filter: blur(2px); }
+.letter[open] { animation: letter-in 0.35s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes letter-in { from { transform: translateY(24px) rotate(-3deg); opacity: 0; } }
+.letter-form { position: relative; display: flex; flex-direction: column; gap: 14px; padding: 34px 30px 26px 62px; transform: rotate(-0.8deg); box-shadow: 0 24px 40px -16px rgba(60, 20, 50, 0.5); background: var(--grain), linear-gradient(90deg, transparent 42px, var(--margin) 42px 44px, transparent 44px), repeating-linear-gradient(transparent 0 33px, var(--rule) 33px 34px) 0 14px, var(--paper); }
+.letter h2 { margin: 0 0 4px; font-size: 1.5rem; color: var(--lav); font-weight: 400; }
+.letter label { display: flex; flex-direction: column; gap: 4px; font-family: var(--hand); font-size: 1rem; }
+.letter input, .letter textarea { font: 1rem/1.5 var(--hand); color: var(--ink); background: rgba(255, 255, 255, 0.55); border: 0; border-bottom: 2px dashed var(--pencil); padding: 6px 8px; resize: vertical; }
+.letter input:focus, .letter textarea:focus { outline: none; border-bottom-color: var(--pink); background: #fff; }
+.letter-foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 4px; }
+.letter-foot .btn { font-family: var(--round); font-size: 1rem; cursor: pointer; }
+.letter-status { color: var(--pink); }
+.letter-close { position: absolute; right: 12px; top: 10px; border: 0; background: none; font-size: 1.2rem; color: var(--pencil); cursor: pointer; }
+.trap { position: absolute; left: -9999px; }
 
 .when { font-family: var(--hand); color: var(--pencil); font-size: 1.05rem; justify-self: start; position: relative; }
 .when svg { position: absolute; left: 0; bottom: -6px; width: 100%; height: 10px; overflow: visible; }

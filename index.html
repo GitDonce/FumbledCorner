@@ -42,10 +42,10 @@
     <div class="sticky">
       <span class="tape top pink" aria-hidden="true"></span>
       write me a note!<br>
+      <button class="btn main note-open" type="button" data-open="note">&#9998; write a note</button><br>
+      <span class="pencil">or copy my email:</span>
       <button class="copy" type="button" data-copy="fumbledcorner@proton.me">fumbledcorner@proton.me</button>
-      <span class="copied" aria-live="polite"></span><br>
-      <span class="pencil">(tap to copy. I read every one, promise)</span><br>
-      <a class="mail-app" href="mailto:fumbledcorner@proton.me">or open your mail app</a>
+      <span class="copied" aria-live="polite"></span>
     </div>
     </div>
 
@@ -85,6 +85,26 @@
       </article>
   </div>
 </div>
+
+
+<dialog class="letter" id="note" aria-labelledby="note-title">
+  <form class="letter-form" action="https://api.web3forms.com/submit" method="POST">
+    <span class="tape l pink" aria-hidden="true"></span><span class="tape r mint" aria-hidden="true"></span>
+    <button class="letter-close" type="button" data-close aria-label="Close">&#10005;</button>
+    <h2 id="note-title" class="hand">dear FumbledCorner,</h2>
+    <input type="hidden" name="access_key" value="fbe53980-5345-447b-95f4-6c84f7cc2d47">
+    <input type="hidden" name="subject" value="New note from fumbledcorner.com">
+    <input type="hidden" name="from_name" value="fumbledcorner.com">
+    <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label><span>your message</span><textarea name="message" rows="6" required maxlength="4000" placeholder="hii! I loved..."></textarea></label>
+    <label><span>your name <span class="pencil">(optional)</span></span><input name="name" maxlength="80" autocomplete="name" placeholder="Mika"></label>
+    <label><span>your email <span class="pencil">(only if you want a reply)</span></span><input name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@mail.com"></label>
+    <div class="letter-foot">
+      <button class="btn main" type="submit">send it! &#9825;</button>
+      <span class="letter-status hand" aria-live="polite"></span>
+    </div>
+  </form>
+</dialog>
 
 <footer>made with &#9825; and a lot of oops &#183; a little corner of the <a href="https://moonbits.dev/">moonbits.dev</a> studio &#183; &#169; 2026 FumbledCorner</footer>
 
