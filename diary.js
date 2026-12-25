@@ -36,6 +36,20 @@
     s.addEventListener('pointerup', function () { s.style.transform = 'translate(' + ox + 'px,' + oy + 'px) ' + base; });
   });
 
+  /* a polaroid with more than one photo: changes by itself, or when you tap it */
+  document.querySelectorAll('.pics').forEach(function (fig) {
+    var imgs = fig.querySelectorAll('.stack img'), cap = fig.querySelector('figcaption'), n = 0, timer;
+    function go() {
+      imgs[n].classList.remove('on');
+      n = (n + 1) % imgs.length;
+      imgs[n].classList.add('on');
+      cap.textContent = imgs[n].dataset.cap;
+    }
+    function again() { clearInterval(timer); if (!calm) timer = setInterval(function () { if (!document.hidden) go(); }, 3400); }
+    fig.addEventListener('click', function () { go(); again(); });
+    again();
+  });
+
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     var note = btn.parentNode.querySelector('.copied');
     btn.addEventListener('click', function () {

@@ -101,6 +101,11 @@ mark { background: linear-gradient(100deg, transparent 2%, rgba(255, 226, 122, 0
 .polaroid:hover { transform: rotate(0) scale(1.03); }
 .polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #0b0910; }
 .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 7px; text-align: center; font-family: var(--hand); font-size: 1.02rem; }
+.pics { cursor: pointer; }
+.stack { position: relative; }
+.stack img + img { position: absolute; inset: 0; }
+.stack img { opacity: 0; transition: opacity 0.7s; }
+.stack img.on { opacity: 1; }
 .tape { position: absolute; top: -10px; width: 74px; height: 24px; z-index: 2; opacity: 0.78; background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0.2)), var(--tape); box-shadow: 0 1px 2px rgba(60, 30, 50, 0.25); clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 24% 8%, 30% 0, 70% 0, 76% 10%, 82% 0, 88% 9%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 88% 90%, 82% 100%, 76% 92%, 70% 100%, 30% 100%, 24% 90%, 18% 100%, 12% 92%, 6% 100%, 0 90%); }
 .tape.l { left: -22px; transform: rotate(-38deg); top: 4px; }
 .tape.r { right: -22px; transform: rotate(38deg); top: 4px; }
@@ -129,7 +134,7 @@ mark { background: linear-gradient(100deg, transparent 2%, rgba(255, 226, 122, 0
 
 footer { text-align: center; padding: 6px 16px 36px; font-family: var(--hand); color: var(--pencil); }
 
-@media (prefers-reduced-motion: reduce) { .mascot img, .mascot.trip img { animation: none; } .draw path { transition: none; stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .stack img { transition: none; } .mascot img, .mascot.trip img { animation: none; } .draw path { transition: none; stroke-dashoffset: 0; } }
 @media (max-width: 900px) {
   .book { margin: 0; filter: none; }
   .page { padding: 40px 22px 40px 70px; border-radius: 0 !important; box-shadow: none !important; }
@@ -158,6 +163,7 @@ footer { text-align: center; padding: 6px 16px 36px; font-family: var(--hand); c
 .shot img, .shot video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0b0910; }
 .shot.square { width: min(100%, 300px); }
 .shot.square img { aspect-ratio: 1; }
+@media (min-width: 620px) { .shots:has(.square + .square) { gap: 26px 22px; } .shots:has(.square + .square) .square { width: calc(50% - 11px); } }
 @media (max-width: 600px) {
   .proj { grid-template-columns: 1fr; gap: 18px; }
   .proj .polaroid { width: 200px; }

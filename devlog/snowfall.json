@@ -1,0 +1,60 @@
+{
+  "slug": "snowfall",
+  "title": "Snowfall FM",
+  "pill": "coming soon · mobile / browser",
+  "cover": "img/snowfall-fm.webp",
+  "coverAlt": "Snowfall FM: a white bunny with pink headphones holding a glowing star in a snowy village at night",
+  "og": "img/og-snowfall.jpg",
+  "ogAlt": "Snowfall FM dev diary: polaroids of the bunny and its music stations on a notebook page",
+  "tape": "mint",
+  "description": "Dev diary for Snowfall FM, a music game for mobile and browser by FumbledCorner. Four stations, four small games, and every run is a new song.",
+  "game": {
+    "description": "A little radio you can play. Four stations, each with its own small game, and everything you do becomes part of the song. Not released yet.",
+    "genre": "Music game",
+    "platform": [
+      "Mobile",
+      "Web browser"
+    ],
+    "status": "In development"
+  },
+  "blurb": "four small games on ==one radio==. everything you do ends up in the song.",
+  "intro": "first page of this one!",
+  "posts": [
+    {
+      "date": "2026-12-25",
+      "title": "dear diary, the radio has four stations now!!",
+      "body": [
+        "so *Snowfall FM* started as one quiet walk in the snow. now it's a whole radio, with a small bunny in headphones who does all the work.",
+        "==lofi== is the calm one. you ride, walk and light lanterns, and you can't lose. ==hardstyle== is the loud one: dodge, shoot and wait for the drop.",
+        "in ==house== you jump up through a house, and every landing plays a chord. in ==techno== you keep a ball in the air, and every block you break adds a note.",
+        "the songs are made while you play, so no two runs sound the same. it's not out yet, I'm still polishing."
+      ],
+      "media": [
+        {
+          "img": "img/snowfall-lofi.webp",
+          "square": true,
+          "alt": "Lofi: the bunny on a sled going up a snowy hill towards a lit cabin",
+          "caption": "lofi"
+        },
+        {
+          "img": "img/snowfall-hardstyle.webp",
+          "square": true,
+          "alt": "Hardstyle: the bunny with a stack of speakers fighting a giant eye boss with a laser",
+          "caption": "hardstyle"
+        },
+        {
+          "img": "img/snowfall-house.webp",
+          "square": true,
+          "alt": "House: the bunny jumping up over piano keys, stars and clouds",
+          "caption": "house"
+        },
+        {
+          "img": "img/snowfall-techno.webp",
+          "square": true,
+          "alt": "Techno: the bunny holding a platform to bounce a ball at blocks",
+          "caption": "techno"
+        }
+      ]
+    }
+  ]
+}
