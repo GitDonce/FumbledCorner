@@ -26,21 +26,23 @@ const underline = (i) =>
 
 const tapes = (color) => `<span class="tape l ${color}" aria-hidden="true"></span><span class="tape r ${color}" aria-hidden="true"></span>`
 
+const postId = (p) => p.id ?? p.date
+
 function media(item, tape) {
+  const shape = item.tall ? ' tall' : item.square ? ' square' : ''
   const caption = item.caption ? `<figcaption>${inline(item.caption)}</figcaption>` : ''
   if (item.video) {
     const poster = item.poster ? ` poster="../${escapeHtml(item.poster)}"` : ''
-    return `<figure class="polaroid shot">${tapes(tape)}<video src="../${escapeHtml(item.video)}"${poster} autoplay muted loop playsinline controls preload="metadata"></video>${caption}</figure>`
+    return `<figure class="polaroid shot${shape}">${tapes(tape)}<video src="../${escapeHtml(item.video)}"${poster} autoplay muted loop playsinline ${item.tall ? `tabindex="0" aria-label="Clip: ${escapeHtml(item.caption ?? '')}. Tap to pause or play"` : 'controls'} preload="metadata"></video>${caption}</figure>`
   }
-  const square = item.square ? ' square' : ''
-  return `<figure class="polaroid shot${square}">${tapes(tape)}<img src="../${escapeHtml(item.img)}" alt="${escapeHtml(item.alt ?? item.caption ?? '')}" loading="lazy">${caption}</figure>`
+  return `<figure class="polaroid shot${shape}">${tapes(tape)}<img src="../${escapeHtml(item.img)}" alt="${escapeHtml(item.alt ?? item.caption ?? '')}" loading="lazy">${caption}</figure>`
 }
 
 function post(p, i, tape) {
   const body = p.body.map((line) => `<p>${inline(line)}</p>`).join('\n        ')
   const shots = p.media?.length ? `<div class="shots">${p.media.map((m) => media(m, tape)).join('')}</div>` : ''
   return `
-      <article class="post leaf" id="${escapeHtml(p.date)}">
+      <article class="post leaf" id="${escapeHtml(postId(p))}">
         <span class="when">${prettyDate(p.date)}${underline(i)}</span>
         <h2>${inline(p.title)}</h2>
         ${body}
@@ -62,7 +64,7 @@ function structuredData(log, posts, url) {
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting',
       headline: plain(p.title),
-      url: `${url}#${p.date}`,
+      url: `${url}#${postId(p)}`,
       datePublished: p.date,
       author: ORG,
       image: `${SITE}/${p.media?.find((m) => m.img)?.img ?? log.cover}`,

@@ -4,7 +4,7 @@
    `ffmpeg -i in.mp4 -an -t 15 -vf scale=1280:-2 -c:v libx264 -crf 28 -preset slow -movflags +faststart media/chronos/clip.mp4`
 2. Add a post to `devlog/<slug>.json` (any order, newest shows first):
    `{ "date": "YYYY-MM-DD", "title": "...", "body": ["paragraph", "..."], "media": [{ "video": "media/chronos/clip.mp4", "caption": "..." }] }`
-   Text marks: `==highlight==`, `*italic*`. Image: `{ "img": "...", "alt": "what the image shows", "caption": "...", "square": true }`.
+   Text marks: `==highlight==`, `*italic*`. Image: `{ "img": "...", "alt": "what the image shows", "caption": "...", "square": true }`. Upright phone pictures and clips: `"tall": true`. Two posts on one day need an `"id"` each.
 3. `node build.mjs`, check `<slug>/index.html` locally, commit, push.
 
 The build also rewrites `sitemap.xml` (lastmod = newest post date) and the page's share card and structured data.

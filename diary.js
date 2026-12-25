@@ -36,7 +36,22 @@
     s.addEventListener('pointerup', function () { s.style.transform = 'translate(' + ox + 'px,' + oy + 'px) ' + base; });
   });
 
-  /* a polaroid with more than one photo: changes by itself, or when you tap it */
+  /* clips stop when a page is turned, so start the ones you can see again */
+  function clips() {
+    document.querySelectorAll('video').forEach(function (v) {
+      if (calm || !v.offsetWidth) v.pause();
+      else { var p = v.play(); if (p) p.catch(function () {}); }
+    });
+  }
+  if (calm) document.querySelectorAll('video').forEach(function (v) { v.autoplay = false; v.pause(); });
+
+  document.querySelectorAll('.tall video').forEach(function (v) {
+    function toggle() { if (v.paused) { var p = v.play(); if (p) p.catch(function () {}); } else v.pause(); }
+    v.addEventListener('click', toggle);
+    v.addEventListener('keydown', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
+  });
+
+  /* a polaroid with more than one photo: changes by itself. A tap shows the next one, or opens the page it links to */
   document.querySelectorAll('.pics').forEach(function (fig) {
     var imgs = fig.querySelectorAll('.stack img'), cap = fig.querySelector('figcaption'), n = 0, timer;
     function go() {
@@ -46,7 +61,7 @@
       cap.textContent = imgs[n].dataset.cap;
     }
     function again() { clearInterval(timer); if (!calm) timer = setInterval(function () { if (!document.hidden) go(); }, 3400); }
-    fig.addEventListener('click', function () { go(); again(); });
+    if (!fig.querySelector('a')) fig.addEventListener('click', function () { go(); again(); });
     again();
   });
 
@@ -140,6 +155,7 @@
       spread = s;
       prev.hidden = s === 0;
       next.hidden = s >= spreads - 1;
+      clips();
     }
 
     function settle() {
@@ -183,7 +199,7 @@
     }
 
     function build() {
-      if (spreads < 1) return;
+      if (spreads < 1 || left) return;
       book.classList.add('paged');
       left = el('section', 'page left');
       right = el('section', 'page right');
