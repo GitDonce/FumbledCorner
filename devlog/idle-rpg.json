@@ -1,0 +1,107 @@
+{
+  "slug": "idle-rpg",
+  "title": "Dark fantasy idle RPG",
+  "pill": "in the making · Steam / mobile",
+  "cover": "img/idle-rpg.webp",
+  "coverAlt": "Pixel art: the head of Kyrathos, a blue and gold dragon with long horns",
+  "og": "img/og-idle-rpg.jpg",
+  "ogAlt": "Dark fantasy idle RPG dev diary: polaroids of a dragon, a burning giant, a black knight and a drowned woman on a notebook page",
+  "tape": "pink",
+  "description": "Dev diary for a dark fantasy idle RPG for Steam and mobile by FumbledCorner. Fight, skill and loot your way through an open world that keeps going while you're away.",
+  "game": {
+    "description": "Fight, skill and loot your way through an open world. It keeps going while you're away. Not released yet.",
+    "genre": "Idle RPG",
+    "platform": [
+      "Windows",
+      "Mobile"
+    ],
+    "status": "In development"
+  },
+  "blurb": "it keeps going ==while you're away==.",
+  "intro": "no name yet, just a peek!",
+  "posts": [
+    {
+      "id": "fights",
+      "date": "2026-12-27",
+      "title": "fights",
+      "body": [
+        "pick a fight, gear up, ==bring food==."
+      ],
+      "media": [
+        {
+          "video": "media/idle-rpg/kyrathos-fight.mp4",
+          "poster": "media/idle-rpg/kyrathos-fight-poster.webp",
+          "caption": "Kyrathos"
+        },
+        {
+          "video": "media/idle-rpg/leah-fight.mp4",
+          "poster": "media/idle-rpg/leah-fight-poster.webp",
+          "caption": "Leah, Drowned One"
+        }
+      ]
+    },
+    {
+      "id": "skills",
+      "date": "2026-12-27",
+      "title": "skills",
+      "body": [
+        "chop, mine, fish, smith. it all ==adds up==."
+      ],
+      "media": [
+        {
+          "img": "media/idle-rpg/woodcutting.webp",
+          "alt": "Woodcutting screen: an orange maple tree in a dark forest, with level, tool and other trees to chop",
+          "caption": "woodcutting",
+          "tall": true
+        },
+        {
+          "img": "media/idle-rpg/fishing.webp",
+          "alt": "Fishing screen: green water over a sunken stone arch, with level, tool and fish to catch",
+          "caption": "fishing",
+          "tall": true
+        }
+      ]
+    },
+    {
+      "id": "enemies",
+      "date": "2026-12-27",
+      "title": "things that live in it",
+      "crew": true,
+      "body": [
+        "and ==a lot more== of them."
+      ],
+      "media": [
+        {
+          "img": "media/idle-rpg/knight.webp",
+          "alt": "Pixel art: a black knight with a red plume riding through a narrow street at night",
+          "caption": "Black Knight"
+        },
+        {
+          "img": "media/idle-rpg/inferath.webp",
+          "alt": "Pixel art: a giant of dark rock with a burning head, standing in lava",
+          "caption": "Inferath"
+        },
+        {
+          "img": "media/idle-rpg/gargoyle.webp",
+          "alt": "Pixel art: a black gargoyle crouching on a ledge, one orange eye glowing",
+          "caption": "Gargoyle"
+        },
+        {
+          "img": "media/idle-rpg/lampeater.webp",
+          "alt": "Pixel art: a huge dark beast biting down on a lit lantern",
+          "caption": "Lampeater"
+        },
+        {
+          "img": "media/idle-rpg/lantern-guest.webp",
+          "alt": "Pixel art: a bent dark figure walking down an alley with a small red lantern",
+          "caption": "Lantern Guest"
+        },
+        {
+          "img": "media/idle-rpg/wrath-demon.webp",
+          "alt": "Pixel art: a horned grey demon with red eyes, roaring",
+          "caption": "Wrath Demon"
+        }
+      ]
+    }
+  ]
+}

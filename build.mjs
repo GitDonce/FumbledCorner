@@ -40,7 +40,7 @@ function media(item, tape) {
 
 function post(p, i, tape) {
   const body = p.body.map((line) => `<p>${inline(line)}</p>`).join('\n        ')
-  const shots = p.media?.length ? `<div class="shots">${p.media.map((m) => media(m, tape)).join('')}</div>` : ''
+  const shots = p.media?.length ? `<div class="${p.crew ? 'crew' : 'shots'}">${p.media.map((m) => media(m, tape)).join('')}</div>` : ''
   return `
       <article class="post leaf" id="${escapeHtml(postId(p))}">
         <span class="when">${prettyDate(p.date)}${underline(i)}</span>
