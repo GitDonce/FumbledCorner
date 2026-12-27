@@ -5,6 +5,15 @@ const version = (file) => createHash('sha1').update(readFileSync(file)).digest('
 const ASSETS = { 'diary.css': version('diary.css'), 'diary.js': version('diary.js'), 'player.js': version('radio/player.js') }
 const stamp = (html) => html.replace(/((?:diary\.(?:css|js))|player\.js)(\?v=[0-9a-f]+)?"/g, (_, file) => `${file}?v=${ASSETS[file]}"`)
 
+// The boombox is drawn once, in the diary. From there it goes to the pages of the little radio and, small, to the corner of every page.
+const boombox = /<div class="tunes"[\s\S]*?<\/a>\s*<\/div>/.exec(readFileSync('index.html', 'utf8'))[0]
+const drawing = /<svg class="boombox"[\s\S]*?<\/svg>/.exec(boombox)[0]
+const cornerBox = `<aside class="tunes corner" ${/data-eteris-only="[^"]*"/.exec(boombox)[0]} data-keep data-state="off" aria-label="Radio">
+  <button type="button" aria-label="Play">${drawing}
+    <span class="note n1" aria-hidden="true">&#9834;</span><span class="note n2" aria-hidden="true">&#9835;</span><span class="note n3" aria-hidden="true">&#9834;</span><span class="corner-key" aria-hidden="true"></span></button>
+  ${/<a href="[^"]*">/.exec(boombox)[0].replace('>', ' target="_blank" rel="noopener">')}more on Eteris</a>
+</aside>`
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const UNDERLINES = ['M2 6 Q 30 1, 60 6 T 118 4', 'M2 5 Q 40 9, 70 4 T 118 6', 'M2 4 Q 25 8, 55 5 T 118 6']
 const INK = ['#a98bff', '#ff6fae', '#6fd8b8']
@@ -121,6 +130,8 @@ ${posts.map((p, i) => post(p, i, log.tape)).join('\n')}
   </div>
 </div>
 <footer>made with &#9825; and a lot of oops &#183; a little corner of the <a href="https://moonbits.dev/">moonbits.dev</a> studio &#183; &#169; ${new Date().getFullYear()} FumbledCorner</footer>
+${cornerBox}
+<script src="../radio/player.js"></script>
 <script src="../diary.js"></script>
 </body>
 </html>
@@ -138,5 +149,7 @@ for (const file of readdirSync('devlog').filter((f) => f.endsWith('.json'))) {
 }
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`)
 
-for (const file of ['index.html', 'radio/index.html', 'radio/play/index.html']) writeFileSync(file, stamp(readFileSync(file, 'utf8')))
+for (const file of ['index.html', 'radio/index.html', 'radio/play/index.html']) {
+  writeFileSync(file, stamp(readFileSync(file, 'utf8')).replace(/<!-- boombox -->[\s\S]*?<!-- \/boombox -->/, () => `<!-- boombox -->${boombox}<!-- /boombox -->`).replace(/<!-- corner -->[\s\S]*?<!-- \/corner -->/, () => `<!-- corner -->${cornerBox}<!-- /corner -->`))
+}
 console.log('index.html: asset versions', ASSETS)

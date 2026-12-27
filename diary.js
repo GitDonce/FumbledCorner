@@ -69,7 +69,7 @@
     var note = btn.parentNode.querySelector('.copied');
     btn.addEventListener('click', function () {
       var text = btn.dataset.copy;
-      var mail = function () { if (/^[^\s<]+@[^\s<]+$/.test(text)) location.href = 'mailto:' + text; };
+      var mail = function () { if (/^[^\s<]+@[^\s<]+$/.test(text)) location.href = 'mailto:' + text; else window.prompt('copy this:', text); };
       var done = function () {
         if (!note) return;
         note.textContent = btn.dataset.copied || 'copied!! \u2661';
@@ -80,6 +80,13 @@
       else mail();
     });
   });
+
+  // The small radio in the corner hides while the big one of the page can be seen.
+  var corner = document.querySelector('.corner'), big = document.querySelector('.tunes:not(.corner)');
+  if (corner && big) {
+    corner.classList.add('away');
+    new IntersectionObserver(function (seen) { corner.classList.toggle('away', seen[seen.length - 1].isIntersecting); }).observe(big);
+  }
 
   document.querySelectorAll('[data-open]').forEach(function (btn) {
     var dlg = document.getElementById(btn.dataset.open);
