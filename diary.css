@@ -193,8 +193,6 @@ footer a { color: var(--pink); }
 
 /* the little radio: the player itself comes from radio/player.js */
 .radio { position: relative; padding: 8px; background: #fff; transform: rotate(-0.7deg); box-shadow: 0 6px 16px rgba(80, 30, 70, 0.18); }
-.entry > .radio { grid-column: 1 / -1; min-width: 0; }
-.entry > .radio-link { grid-column: 1 / -1; margin-top: -18px; text-align: right; }
 .side a, .radio-link { color: var(--pink); text-decoration: none; }
 .side a:hover, .radio-link:hover { text-decoration: underline; }
 .radio-page { gap: 40px; }
