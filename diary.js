@@ -69,14 +69,15 @@
     var note = btn.parentNode.querySelector('.copied');
     btn.addEventListener('click', function () {
       var text = btn.dataset.copy;
+      var mail = function () { if (/^[^\s<]+@[^\s<]+$/.test(text)) location.href = 'mailto:' + text; };
       var done = function () {
         if (!note) return;
         note.textContent = btn.dataset.copied || 'copied!! \u2661';
         clearTimeout(btn.hideNote);
         btn.hideNote = setTimeout(function () { note.textContent = ''; }, 2600);
       };
-      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { location.href = 'mailto:' + text; });
-      else location.href = 'mailto:' + text;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { mail(); });
+      else mail();
     });
   });
 
@@ -232,7 +233,7 @@
     }
 
     document.addEventListener('keydown', function (e) {
-      if (!left || e.target.closest('input, textarea')) return;
+      if (!left || e.target.closest('input, textarea, select')) return;
       if (e.key === 'ArrowRight') turn(1);
       if (e.key === 'ArrowLeft') turn(-1);
     });

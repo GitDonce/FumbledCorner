@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free radio player for your website or Notion &#183; FumbledCorner</title>
+<meta name="description" content="A small radio player for your website, blog or Notion page. Pick what people are doing there, copy one line, done. Free, no account.">
+<link rel="canonical" href="https://fumbledcorner.com/radio/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../diary.css?v=1e80d1ef">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FumbledCorner">
+<meta property="og:url" content="https://fumbledcorner.com/radio/">
+<meta property="og:title" content="A little radio for your page">
+<meta property="og:description" content="A small radio player for your website, blog or Notion page. Free, no account.">
+<meta property="og:image" content="https://fumbledcorner.com/img/og-radio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Eteris radio player taped into a notebook">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble"><feTurbulence id="boil" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+</svg>
+<div class="book">
+  <main class="leaves page radio-page">
+    <div>
+      <a class="back-link" href="../">&#8592; back to the diary</a>
+      <h1>a little radio<br><span class="b">for your page</span></h1>
+      <p class="entry-text">pick what people are doing there. press play. if you like it, <mark>take it home</mark>.</p>
+      <div class="radio"><span class="tape top lav" aria-hidden="true"></span><div data-eteris="chill"></div></div>
+    </div>
+    <section>
+      <h2>on your website</h2>
+      <p>Paste this where the radio should be.</p>
+      <textarea class="code" id="code" rows="3" readonly spellcheck="false" aria-label="Code for your website"></textarea>
+      <div class="links"><button class="btn main" type="button" id="copy-code" data-copy="" data-copied="copied!! &#9825;">copy the code</button><span class="copied" aria-live="polite"></span></div>
+    </section>
+    <section>
+      <h2>in Notion</h2>
+      <p>Copy the link, paste it into your page and choose Embed.</p>
+      <div class="links"><button class="btn" type="button" id="copy-link" data-copy="" data-copied="copied!! &#9825;">copy the link</button><span class="copied" aria-live="polite"></span></div>
+    </section>
+    <p class="side">it's a small piece of <a href="https://rolledbytwo.github.io/eteris/">Eteris</a>, our radio from all over the world.</p>
+  </main>
+</div>
+<footer>made with &#9825; and a lot of oops &#183; a little corner of the <a href="https://moonbits.dev/">moonbits.dev</a> studio &#183; &#169; 2026 FumbledCorner</footer>
+<script src="player.js?v=470c5946"></script>
+<script>
+(function () {
+  var code = document.getElementById('code');
+  function show(id) {
+    var link = 'https://fumbledcorner.com/radio/play/?' + id;
+    code.value = '<iframe src="' + link + '" title="Eteris radio" width="360" height="190" style="border:0" allow="autoplay" loading="lazy"></iframe>';
+    document.getElementById('copy-code').dataset.copy = code.value;
+    document.getElementById('copy-link').dataset.copy = link;
+  }
+  show('chill');
+  document.addEventListener('eteris', function (e) { show(e.detail); });
+  code.addEventListener('focus', function () { code.select(); });
+})();
+</script>
+<script src="../diary.js?v=109d2e8e"></script>
+</body>
+</html>

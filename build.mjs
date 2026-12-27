@@ -2,8 +2,8 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
 const version = (file) => createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8)
-const ASSETS = { 'diary.css': version('diary.css'), 'diary.js': version('diary.js') }
-const stamp = (html) => html.replace(/(diary\.(?:css|js))(\?v=[0-9a-f]+)?"/g, (_, file) => `${file}?v=${ASSETS[file]}"`)
+const ASSETS = { 'diary.css': version('diary.css'), 'diary.js': version('diary.js'), 'player.js': version('radio/player.js') }
+const stamp = (html) => html.replace(/((?:diary\.(?:css|js))|player\.js)(\?v=[0-9a-f]+)?"/g, (_, file) => `${file}?v=${ASSETS[file]}"`)
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const UNDERLINES = ['M2 6 Q 30 1, 60 6 T 118 4', 'M2 5 Q 40 9, 70 4 T 118 6', 'M2 4 Q 25 8, 55 5 T 118 6']
@@ -127,7 +127,7 @@ ${posts.map((p, i) => post(p, i, log.tape)).join('\n')}
 `
 }
 
-const sitemap = [`  <url><loc>${SITE}/</loc></url>`]
+const sitemap = [`  <url><loc>${SITE}/</loc></url>`, `  <url><loc>${SITE}/radio/</loc></url>`]
 for (const file of readdirSync('devlog').filter((f) => f.endsWith('.json'))) {
   const log = JSON.parse(readFileSync(`devlog/${file}`, 'utf8'))
   mkdirSync(log.slug, { recursive: true })
@@ -138,5 +138,5 @@ for (const file of readdirSync('devlog').filter((f) => f.endsWith('.json'))) {
 }
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.join('\n')}\n</urlset>\n`)
 
-writeFileSync('index.html', stamp(readFileSync('index.html', 'utf8')))
+for (const file of ['index.html', 'radio/index.html', 'radio/play/index.html']) writeFileSync(file, stamp(readFileSync(file, 'utf8')))
 console.log('index.html: asset versions', ASSETS)
