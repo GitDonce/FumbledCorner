@@ -6,11 +6,11 @@ const ASSETS = { 'diary.css': version('diary.css'), 'diary.js': version('diary.j
 const stamp = (html) => html.replace(/((?:diary\.(?:css|js))|player\.js)(\?v=[0-9a-f]+)?"/g, (_, file) => `${file}?v=${ASSETS[file]}"`)
 
 // The boombox is drawn once, in the diary. From there it goes to the pages of the little radio and, small, to the corner of every page.
-const boombox = /<div class="tunes"[\s\S]*?<\/a>\s*<\/div>/.exec(readFileSync('index.html', 'utf8'))[0]
+const boombox = /<div class="tunes"[\s\S]*?<\/a><\/span>\s*<\/div>/.exec(readFileSync('index.html', 'utf8'))[0]
 const drawing = /<svg class="boombox"[\s\S]*?<\/svg>/.exec(boombox)[0]
 const cornerBox = `<aside class="tunes corner" ${/data-eteris-only="[^"]*"/.exec(boombox)[0]} data-keep data-state="off" aria-label="Radio">
   <button type="button" aria-label="Play">${drawing}
-    <span class="note n1" aria-hidden="true">&#9834;</span><span class="note n2" aria-hidden="true">&#9835;</span><span class="note n3" aria-hidden="true">&#9834;</span><span class="corner-key" aria-hidden="true"></span></button>
+    <span class="note n1" aria-hidden="true">&#9834;</span><span class="note n2" aria-hidden="true">&#9835;</span><span class="note n3" aria-hidden="true">&#9834;</span><span class="tune-key" aria-hidden="true"></span></button>
   ${/<a href="[^"]*">/.exec(boombox)[0].replace('>', ' target="_blank" rel="noopener">')}more on Eteris</a>
 </aside>`
 
