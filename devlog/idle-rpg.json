@@ -4,7 +4,7 @@
   "pill": "demo out now! · browser",
   "live": true,
   "play": {
-    "text": "Play free on itch.io",
+    "text": "Play the demo on itch.io",
     "url": "https://fumbledcorner.itch.io/silence-of-rot"
   },
   "cover": "img/silence-of-rot.webp",
@@ -12,9 +12,9 @@
   "og": "img/og-idle-rpg.jpg",
   "ogAlt": "Silence of Rot dev diary: polaroids of the title, the knight Galantus, the dragon Kyrathos and the Gem-Choked Digger on a notebook page",
   "tape": "pink",
-  "description": "Dev diary for Silence of Rot, an OSRS-inspired dark fantasy idle RPG by FumbledCorner. Play the free demo in your browser on itch.io.",
+  "description": "Dev diary for Silence of Rot, an OSRS-inspired dark fantasy idle RPG by FumbledCorner. Play the demo in your browser on itch.io.",
   "game": {
-    "description": "OSRS-inspired dark fantasy idle RPG. Fight, skill and loot your way through an open world. It keeps going while you're away. Free demo on itch.io.",
+    "description": "OSRS-inspired dark fantasy idle RPG. Fight, skill and loot your way through an open world. It keeps going while you're away. Play the demo on itch.io.",
     "genre": "Idle RPG",
     "platform": [
       "Web browser",
@@ -24,7 +24,7 @@
     "status": "Demo released, full game in development"
   },
   "blurb": "it keeps going ==while you're away==.",
-  "intro": "it has a name now! the demo is ==free to play== in your browser. Steam and mobile come later.",
+  "intro": "it has a name now! ==play the demo== in your browser. Steam and mobile come later.",
   "posts": [
     {
       "id": "fights",
