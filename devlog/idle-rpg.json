@@ -7,10 +7,10 @@
     "text": "Play free on itch.io",
     "url": "https://fumbledcorner.itch.io/silence-of-rot"
   },
-  "cover": "img/idle-rpg.webp",
-  "coverAlt": "Pixel art: the head of Kyrathos, a blue and gold dragon with long horns",
+  "cover": "img/silence-of-rot.webp",
+  "coverAlt": "Silence of Rot: the name in cracked bone letters, blood running down, skulls and thorns around it",
   "og": "img/og-idle-rpg.jpg",
-  "ogAlt": "Silence of Rot dev diary: polaroids of a dragon, a burning giant, a black knight and a drowned woman on a notebook page",
+  "ogAlt": "Silence of Rot dev diary: polaroids of the title, the Exorcist, the dragon Kyrathos and the Gem-Choked Digger on a notebook page",
   "tape": "pink",
   "description": "Dev diary for Silence of Rot, an OSRS-inspired dark fantasy idle RPG by FumbledCorner. Play the free demo in your browser on itch.io.",
   "game": {
@@ -40,6 +40,11 @@
           "caption": "Kyrathos"
         },
         {
+          "video": "media/idle-rpg/exorcist-fight.mp4",
+          "poster": "media/idle-rpg/exorcist-fight-poster.webp",
+          "caption": "Exorcist"
+        },
+        {
           "video": "media/idle-rpg/leah-fight.mp4",
           "poster": "media/idle-rpg/leah-fight-poster.webp",
           "caption": "Leah, Drowned One"
@@ -55,16 +60,19 @@
       ],
       "media": [
         {
-          "img": "media/idle-rpg/woodcutting.webp",
-          "alt": "Woodcutting screen: an orange maple tree in a dark forest, with level, tool and other trees to chop",
-          "caption": "woodcutting",
-          "tall": true
+          "video": "media/idle-rpg/woodcutting.mp4",
+          "poster": "media/idle-rpg/woodcutting-poster.webp",
+          "caption": "woodcutting"
         },
         {
-          "img": "media/idle-rpg/fishing.webp",
-          "alt": "Fishing screen: green water over a sunken stone arch, with level, tool and fish to catch",
-          "caption": "fishing",
-          "tall": true
+          "video": "media/idle-rpg/fishing.mp4",
+          "poster": "media/idle-rpg/fishing-poster.webp",
+          "caption": "fishing"
+        },
+        {
+          "video": "media/idle-rpg/mining.mp4",
+          "poster": "media/idle-rpg/mining-poster.webp",
+          "caption": "mining"
         }
       ]
     },
@@ -78,7 +86,27 @@
       ],
       "media": [
         {
-          "img": "media/idle-rpg/knight.webp",
+          "img": "media/idle-rpg/exorcist.webp",
+          "alt": "Pixel art: a masked man with a tall hat, a white beard, a sword and a cross, in front of the moon",
+          "caption": "Exorcist"
+        },
+        {
+          "img": "media/idle-rpg/gem-choked-digger.webp",
+          "alt": "Pixel art: a hooded skull with violet gems growing out of its mouth",
+          "caption": "Gem-Choked Digger"
+        },
+        {
+          "img": "media/idle-rpg/galantus.webp",
+          "alt": "Pixel art: a knight in dark armour with a golden helmet, a red cape and a long axe",
+          "caption": "Galantus"
+        },
+        {
+          "img": "media/idle-rpg/cave-troll.webp",
+          "alt": "Pixel art: a grey troll crouching over a lamp in a mine",
+          "caption": "Cave Troll"
+        },
+        {
+          "img": "media/idle-rpg/black-knight.webp",
           "alt": "Pixel art: a black knight with a red plume riding through a narrow street at night",
           "caption": "Black Knight"
         },
@@ -86,26 +114,6 @@
           "img": "media/idle-rpg/inferath.webp",
           "alt": "Pixel art: a giant of dark rock with a burning head, standing in lava",
           "caption": "Inferath"
-        },
-        {
-          "img": "media/idle-rpg/gargoyle.webp",
-          "alt": "Pixel art: a black gargoyle crouching on a ledge, one orange eye glowing",
-          "caption": "Gargoyle"
-        },
-        {
-          "img": "media/idle-rpg/lampeater.webp",
-          "alt": "Pixel art: a huge dark beast biting down on a lit lantern",
-          "caption": "Lampeater"
-        },
-        {
-          "img": "media/idle-rpg/lantern-guest.webp",
-          "alt": "Pixel art: a bent dark figure walking down an alley with a small red lantern",
-          "caption": "Lantern Guest"
-        },
-        {
-          "img": "media/idle-rpg/wrath-demon.webp",
-          "alt": "Pixel art: a horned grey demon with red eyes, roaring",
-          "caption": "Wrath Demon"
         }
       ]
     }
