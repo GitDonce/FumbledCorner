@@ -119,9 +119,10 @@ ${jsonLd(structuredData(log, posts, url))}
     <header class="proj">
       <figure class="polaroid" style="margin:0">${tapes(log.tape)}<img src="../${escapeHtml(log.cover)}" alt="${escapeHtml(log.coverAlt)}"><figcaption>${escapeHtml(log.title)}</figcaption></figure>
       <div>
-        <span class="pill soon">${escapeHtml(log.pill)}</span>
+        <span class="pill ${log.live ? 'live' : 'soon'}">${escapeHtml(log.pill)}</span>
         <h1>${escapeHtml(log.title)}</h1>
-        <p class="hand">${inline(log.blurb)}</p>
+        <p class="hand">${inline(log.blurb)}</p>${log.play ? `
+        <div class="links"><a class="btn main" href="${escapeHtml(log.play.url)}">${escapeHtml(log.play.text)}</a></div>` : ''}
       </div>
     </header>
     <p class="entry-text">${inline(log.intro)}</p>

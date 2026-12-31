@@ -1,24 +1,30 @@
 {
   "slug": "idle-rpg",
-  "title": "Dark fantasy idle RPG",
-  "pill": "in the making · Steam / mobile",
+  "title": "Silence of Rot",
+  "pill": "demo out now! · browser",
+  "live": true,
+  "play": {
+    "text": "Play free on itch.io",
+    "url": "https://fumbledcorner.itch.io/silence-of-rot"
+  },
   "cover": "img/idle-rpg.webp",
   "coverAlt": "Pixel art: the head of Kyrathos, a blue and gold dragon with long horns",
   "og": "img/og-idle-rpg.jpg",
-  "ogAlt": "Dark fantasy idle RPG dev diary: polaroids of a dragon, a burning giant, a black knight and a drowned woman on a notebook page",
+  "ogAlt": "Silence of Rot dev diary: polaroids of a dragon, a burning giant, a black knight and a drowned woman on a notebook page",
   "tape": "pink",
-  "description": "Dev diary for a dark fantasy idle RPG for Steam and mobile by FumbledCorner. Fight, skill and loot your way through an open world that keeps going while you're away.",
+  "description": "Dev diary for Silence of Rot, an OSRS-inspired dark fantasy idle RPG by FumbledCorner. Play the free demo in your browser on itch.io.",
   "game": {
-    "description": "Fight, skill and loot your way through an open world. It keeps going while you're away. Not released yet.",
+    "description": "OSRS-inspired dark fantasy idle RPG. Fight, skill and loot your way through an open world. It keeps going while you're away. Free demo on itch.io.",
     "genre": "Idle RPG",
     "platform": [
+      "Web browser",
       "Windows",
       "Mobile"
     ],
-    "status": "In development"
+    "status": "Demo released, full game in development"
   },
   "blurb": "it keeps going ==while you're away==.",
-  "intro": "no name yet, just a peek!",
+  "intro": "it has a name now! the demo is ==free to play== in your browser. Steam and mobile come later.",
   "posts": [
     {
       "id": "fights",

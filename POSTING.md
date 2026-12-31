@@ -10,3 +10,5 @@
 The build also rewrites `sitemap.xml` (lastmod = newest post date) and the page's share card and structured data.
 
 New project diary: copy `devlog/chronos.json` with a new slug, set `coverAlt`, `game` and a 1200x630 share image in `og` / `ogAlt`, run the build, link it from `index.html`.
+
+A game that is out: `"live": true` turns its label green, `"play": { "text": "...", "url": "..." }` puts a button under its name.
