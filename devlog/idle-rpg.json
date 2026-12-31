@@ -10,7 +10,7 @@
   "cover": "img/silence-of-rot.webp",
   "coverAlt": "Silence of Rot: the name in cracked bone letters, blood running down, skulls and thorns around it",
   "og": "img/og-idle-rpg.jpg",
-  "ogAlt": "Silence of Rot dev diary: polaroids of the title, the Exorcist, the dragon Kyrathos and the Gem-Choked Digger on a notebook page",
+  "ogAlt": "Silence of Rot dev diary: polaroids of the title, the knight Galantus, the dragon Kyrathos and the Gem-Choked Digger on a notebook page",
   "tape": "pink",
   "description": "Dev diary for Silence of Rot, an OSRS-inspired dark fantasy idle RPG by FumbledCorner. Play the free demo in your browser on itch.io.",
   "game": {
@@ -40,9 +40,9 @@
           "caption": "Kyrathos"
         },
         {
-          "video": "media/idle-rpg/exorcist-fight.mp4",
-          "poster": "media/idle-rpg/exorcist-fight-poster.webp",
-          "caption": "Exorcist"
+          "video": "media/idle-rpg/galantus-fight.mp4",
+          "poster": "media/idle-rpg/galantus-fight-poster.webp",
+          "caption": "Galantus"
         },
         {
           "video": "media/idle-rpg/leah-fight.mp4",
@@ -86,9 +86,9 @@
       ],
       "media": [
         {
-          "img": "media/idle-rpg/exorcist.webp",
-          "alt": "Pixel art: a masked man with a tall hat, a white beard, a sword and a cross, in front of the moon",
-          "caption": "Exorcist"
+          "img": "media/idle-rpg/zurlock-hydra.webp",
+          "alt": "Pixel art: a black hydra with three heads lunging forward under a sick green sky",
+          "caption": "Zurlock Hydra"
         },
         {
           "img": "media/idle-rpg/gem-choked-digger.webp",
